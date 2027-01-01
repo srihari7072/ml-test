@@ -1,0 +1,18 @@
+name: test
+on: [push, workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the databases and create dummy data
+        run: |
+          printf 'CH_PASSWORD=ci_only\nPG_PASSWORD=ci_only\n' > .env
+          docker compose up -d --build clickhouse postgres generator
+      - name: Run every check once
+        run: docker compose run --rm -e RUN_ONCE=1 checks
+      - name: Show logs if it failed
+        if: failure()
+        run: docker compose logs --tail 80
