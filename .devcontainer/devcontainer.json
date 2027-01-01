@@ -1,7 +1,7 @@
 {
   "name": "ml-test",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-  "features": { "ghcr.io/devcontainers/features/docker-in-docker:2": { "moby": false } },
+  "features": { "ghcr.io/devcontainers/features/docker-in-docker:4": { "moby": false } },
   "forwardPorts": [3000],
   "portsAttributes": { "3000": { "label": "Metabase" } },
   "postStartCommand": "bash start.sh"

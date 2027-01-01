@@ -12,6 +12,7 @@ until docker info > /dev/null 2>&1; do
   if [ "$waited" -ge "${DOCKER_WAIT:-120}" ]; then
     echo "Docker did not start in $waited seconds. Details:" >&2
     docker info >&2 || true
+    tail -n 40 /tmp/dockerd.log >&2 || true
     exit 1
   fi
   sleep 2

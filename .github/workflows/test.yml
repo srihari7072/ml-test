@@ -17,7 +17,7 @@ jobs:
         if: failure()
         run: docker compose logs --tail 80
   codespace:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04  # the same Ubuntu version that Codespaces runs on
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
