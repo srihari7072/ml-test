@@ -16,3 +16,19 @@ jobs:
       - name: Show logs if it failed
         if: failure()
         run: docker compose logs --tail 80
+  codespace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the same machine as Codespaces and start everything
+        run: npx --yes @devcontainers/cli@0.93.0 up --workspace-folder .
+      - name: Docker works and all 5 services are running
+        run: |
+          npx --yes @devcontainers/cli@0.93.0 exec --workspace-folder . bash -c '
+            docker compose ps
+            test "$(docker compose ps --services --status running | wc -l)" -eq 5'
+      - name: Metabase opens
+        run: |
+          npx --yes @devcontainers/cli@0.93.0 exec --workspace-folder . bash -c '
+            curl -fsS --retry 40 --retry-delay 5 --retry-all-errors http://localhost:3000/api/health'
